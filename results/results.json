@@ -1,0 +1,72 @@
+[
+  {
+    "name": "login",
+    "run": 1,
+    "seconds": 105.4,
+    "tokens": 2152,
+    "tps": 21.1,
+    "valid": true,
+    "offline": true,
+    "fidelity": 1,
+    "missing": []
+  },
+  {
+    "name": "login",
+    "run": 2,
+    "seconds": 101.7,
+    "tokens": 2038,
+    "tps": 20.1,
+    "valid": true,
+    "offline": true,
+    "fidelity": 1,
+    "missing": []
+  },
+  {
+    "name": "pricing",
+    "run": 1,
+    "seconds": 101.9,
+    "tokens": 2171,
+    "tps": 22.1,
+    "valid": true,
+    "offline": true,
+    "fidelity": 1,
+    "missing": []
+  },
+  {
+    "name": "pricing",
+    "run": 2,
+    "seconds": 116.5,
+    "tokens": 2390,
+    "tps": 20.5,
+    "valid": true,
+    "offline": true,
+    "fidelity": 1,
+    "missing": []
+  },
+  {
+    "name": "dashboard",
+    "run": 1,
+    "seconds": 195.3,
+    "tokens": 3999,
+    "tps": 20.9,
+    "valid": true,
+    "offline": true,
+    "fidelity": 0.9166666666666666,
+    "missing": [
+      "$12.4k"
+    ]
+  },
+  {
+    "name": "dashboard",
+    "run": 2,
+    "seconds": 239.8,
+    "tokens": 4930,
+    "tps": 20.6,
+    "valid": true,
+    "offline": true,
+    "fidelity": 0.9166666666666666,
+    "missing": [
+      "$12.4k"
+    ]
+  }
+]

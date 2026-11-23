@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome back — Sign in</title>
+<style>
+  :root {
+    --ink: #1f2430;
+    --muted: #5b6270;
+    --accent: #4f46e5;
+    --accent-dark: #4338ca;
+    --card-bg: #ffffff;
+    --field-bg: #ffffff;
+    --field-border: #d7dae3;
+    --btn-bg: #e5e7eb;
+    --btn-bg-hover: #d8dbe2;
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, #eef0ff 0%, transparent 60%),
+      radial-gradient(1000px 500px at 110% 110%, #e8f0ff 0%, transparent 55%),
+      #f4f5f8;
+    color: var(--ink);
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card-bg);
+    border: 1px solid #e6e8ee;
+    border-radius: 22px;
+    box-shadow:
+      0 1px 2px rgba(16, 24, 40, 0.04),
+      0 12px 32px rgba(16, 24, 40, 0.10);
+    padding: 40px 36px 36px;
+    text-align: center;
+  }
+
+  .logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 15px;
+    color: var(--ink);
+    background: #fff;
+  }
+
+  h1 {
+    margin: 0 0 28px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .field {
+    text-align: left;
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 7px;
+    letter-spacing: 0.01em;
+  }
+
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: 1.5px solid var(--field-border);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+  }
+
+  input::placeholder { color: #a3a8b5; }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    margin: 4px 0 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .remember input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .remember span {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .signin {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  }
+
+  .signin:hover {
+    background: var(--btn-bg-hover);
+    box-shadow: 0 4px 12px rgba(16, 24, 40, 0.10);
+  }
+
+  .signin:active { transform: translateY(1px); }
+
+  .signin:focus-visible,
+  .remember input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgba(79, 70, 229, 0.45);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 420px) {
+    .card { padding: 32px 24px 28px; }
+    h1 { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">LOGO</div>
+    <h1>Welcome back</h1>
+
+    <form action="#" method="post" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+
+      <label class="remember" for="remember">
+        <input type="checkbox" id="remember" name="remember">
+        <span>Remember me</span>
+      </label>
+
+      <button type="submit" class="signin">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

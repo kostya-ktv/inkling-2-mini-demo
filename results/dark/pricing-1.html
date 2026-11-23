@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple pricing</title>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --card: #141a2b;
+    --card-border: #2a3350;
+    --text: #eef1f8;
+    --muted: #a7b0c6;
+    --accent: #5eead4;
+    --accent-ink: #06231d;
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #182036 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 1020px;
+    align-items: stretch;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 36px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .card.featured {
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.15), 0 18px 50px rgba(94, 234, 212, 0.12);
+  }
+
+  .plan-name {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card.featured .plan-name { color: var(--accent); }
+
+  .price {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 14px 0 26px;
+    color: var(--text);
+  }
+
+  .price .currency {
+    font-size: 1.6rem;
+    font-weight: 700;
+    vertical-align: super;
+    margin-right: 2px;
+    color: var(--muted);
+  }
+
+  .features {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 28px;
+  }
+
+  .features li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .features li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px 20px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid #3a4568;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 2px solid var(--accent);
+  }
+
+  .btn-accent:hover {
+    background: #7df0dd;
+    border-color: #7df0dd;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Simple pricing</h1>
+
+  <div class="pricing-grid">
+
+    <!-- Free -->
+    <section class="card" aria-labelledby="plan-free">
+      <h2 class="plan-name" id="plan-free">Free</h2>
+      <p class="price"><span class="currency">$</span>0</p>
+      <ul class="features">
+        <li>1 project</li>
+        <li>Community help</li>
+      </ul>
+      <a class="btn btn-outline" href="#">Start</a>
+    </section>
+
+    <!-- Pro -->
+    <section class="card featured" aria-labelledby="plan-pro">
+      <h2 class="plan-name" id="plan-pro">Pro</h2>
+      <p class="price"><span class="currency">$</span>19</p>
+      <ul class="features">
+        <li>Unlimited projects</li>
+        <li>Priority support</li>
+        <li>Analytics</li>
+      </ul>
+      <a class="btn btn-accent" href="#">Go Pro</a>
+    </section>
+
+    <!-- Team -->
+    <section class="card" aria-labelledby="plan-team">
+      <h2 class="plan-name" id="plan-team">Team</h2>
+      <p class="price"><span class="currency">$</span>49</p>
+      <ul class="features">
+        <li>10 seats</li>
+        <li>SSO</li>
+      </ul>
+      <a class="btn btn-outline" href="#">Contact</a>
+    </section>
+
+  </div>
+
+</body>
+</html>

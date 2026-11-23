@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch to UI</title>
+<style>
+  :root {
+    --bg: #0b0d17; --panel: #131627; --panel2: #1a1e35; --line: #272c4a;
+    --text: #e8eaf6; --muted: #8b91b8; --accent: #7c8cff; --accent2: #c28bff; --ok: #5eead4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #1b1f4a 0%, transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, #3a1b52 0%, transparent 55%), var(--bg);
+  }
+  header { padding: 28px 32px 8px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+  h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
+  .badge b { color: var(--ok); font-weight: 600; }
+  main { display: grid; grid-template-columns: minmax(320px, 5fr) minmax(360px, 7fr); gap: 20px; padding: 16px 32px 32px; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; padding: 16px; } header { padding: 20px 16px 4px; } }
+  .card { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 16px; backdrop-filter: blur(6px); box-shadow: 0 20px 50px -25px #000; }
+  .card h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
+  canvas { width: 100%; aspect-ratio: 4 / 3; background: #fff; border-radius: 12px; touch-action: none; cursor: crosshair; display: block; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  button, .btn { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; transition: .15s; }
+  button:hover, .btn:hover { border-color: var(--accent); }
+  button.primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); border: 0; color: #0b0d17; font-weight: 700; padding: 10px 22px; }
+  button.primary:disabled { opacity: .5; cursor: progress; }
+  input[type=text] { flex: 1; min-width: 160px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  label.toggle { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  select { font: inherit; font-size: 13px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+  .chip { padding: 4px 10px; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .stat small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .stat b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tabs button[aria-selected=true] { border-color: var(--accent); color: var(--accent); }
+  iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  pre { margin: 0; height: 520px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #c7ccf0; white-space: pre-wrap; word-break: break-word; }
+  .hidden { display: none !important; }
+  #status { color: var(--muted); font-size: 13px; }
+  #status.err { color: #ff8a9b; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 0 28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sketch <span>→</span> UI</h1>
+  <span class="badge">model <b id="model">…</b></span>
+  <span class="badge">100% local · no cloud · no API keys</span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · Draw or drop a sketch</h2>
+    <canvas id="pad" width="1200" height="900"></canvas>
+    <div class="row">
+      <button id="clear">Clear</button>
+      <label class="btn">Upload image<input id="file" type="file" accept="image/*" hidden></label>
+      <span id="samples" class="row" style="margin:0"></span>
+    </div>
+    <div class="row">
+      <input id="hint" type="text" placeholder="Optional note: &quot;dark theme, purple accent&quot;" maxlength="500">
+      <label class="toggle">theme
+        <select id="theme"><option value="light">Light</option><option value="dark" selected>Dark</option></select>
+      </label>
+      <label class="toggle"><input id="think" type="checkbox"> thinking</label>
+      <button id="go" class="primary">Generate UI</button>
+    </div>
+    <div class="row"><span id="status">Ready.</span></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Result</h2>
+    <div class="stats">
+      <div class="stat"><small>Elapsed</small><b id="s-time">–</b></div>
+      <div class="stat"><small>Tokens</small><b id="s-tok">–</b></div>
+      <div class="stat"><small>Speed</small><b id="s-tps">–</b></div>
+    </div>
+    <div class="tabs">
+      <button id="t-prev" aria-selected="true">Preview</button>
+      <button id="t-code" aria-selected="false">Code</button>
+      <button id="dl">Download HTML</button>
+    </div>
+    <iframe id="preview" sandbox title="Generated UI preview"></iframe>
+    <pre id="code" class="hidden"></pre>
+  </section>
+</main>
+<footer>Runs on your machine through Ollama. Nothing leaves localhost.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const pad = $("pad"), ctx = pad.getContext("2d");
+let drawing = false, last = null, html = "", running = null;
+
+function resetCanvas() { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, pad.width, pad.height); }
+resetCanvas();
+ctx.lineCap = ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = "#1a1a1a";
+
+function pos(e) {
+  const r = pad.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * pad.width / r.width, y: (e.clientY - r.top) * pad.height / r.height };
+}
+pad.addEventListener("pointerdown", (e) => { drawing = true; last = pos(e); pad.setPointerCapture(e.pointerId); });
+pad.addEventListener("pointermove", (e) => {
+  if (!drawing) return;
+  const p = pos(e);
+  ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+});
+["pointerup", "pointercancel"].forEach((ev) => pad.addEventListener(ev, () => (drawing = false)));
+$("clear").onclick = resetCanvas;
+
+function drawImage(src) {
+  const img = new Image();
+  img.onload = () => {
+    resetCanvas();
+    const s = Math.min(pad.width / img.width, pad.height / img.height);
+    const w = img.width * s, h = img.height * s;
+    ctx.drawImage(img, (pad.width - w) / 2, (pad.height - h) / 2, w, h);
+  };
+  img.src = src;
+}
+$("file").onchange = (e) => { const f = e.target.files[0]; if (f) drawImage(URL.createObjectURL(f)); };
+pad.addEventListener("dragover", (e) => e.preventDefault());
+pad.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) drawImage(URL.createObjectURL(f)); });
+
+fetch("/api/info").then((r) => r.json()).then((info) => {
+  $("model").textContent = info.model;
+  for (const name of info.samples) {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = name.replace(".png", "");
+    b.onclick = () => drawImage("/samples/" + name);
+    $("samples").append(b);
+  }
+}).catch(() => {});
+
+function showTab(tab) {
+  $("preview").classList.toggle("hidden", tab !== "prev");
+  $("code").classList.toggle("hidden", tab !== "code");
+  $("t-prev").setAttribute("aria-selected", tab === "prev");
+  $("t-code").setAttribute("aria-selected", tab === "code");
+}
+$("t-prev").onclick = () => showTab("prev");
+$("t-code").onclick = () => showTab("code");
+$("dl").onclick = () => {
+  if (!html) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+  a.download = "generated-ui.html"; a.click();
+};
+
+function extractHtml(text) {
+  const fenced = text.match(/```html\s*([\s\S]*?)(?:```|$)/i);
+  if (fenced) return fenced[1];
+  const doc = text.match(/<!doctype html[\s\S]*/i) || text.match(/<html[\s\S]*/i);
+  return doc ? doc[0] : "";
+}
+function status(msg, err = false) { $("status").textContent = msg; $("status").classList.toggle("err", err); }
+
+$("go").onclick = async () => {
+  if (running) { running.abort(); return; }
+  running = new AbortController();
+  $("go").textContent = "Stop";
+  html = ""; $("code").textContent = ""; $("preview").srcdoc = "";
+  ["s-time", "s-tok", "s-tps"].forEach((id) => ($(id).textContent = "–"));
+  status("Model is looking at your sketch…");
+  const t0 = performance.now();
+  let text = "", lastPaint = 0, tokens = 0;
+  const timer = setInterval(() => ($("s-time").textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"), 200);
+  try {
+    const res = await fetch("/api/generate", {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: running.signal,
+      body: JSON.stringify({ image: pad.toDataURL("image/png"), hint: $("hint").value, theme: $("theme").value, think: $("think").checked }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+        if (!line) continue;
+        const msg = JSON.parse(line);
+        if (msg.message?.thinking && !text) status("Thinking…");
+        if (msg.message?.content) { text += msg.message.content; tokens++; status("Writing code…"); }
+        if (msg.done && msg.eval_count) {
+          tokens = msg.eval_count;
+          $("s-tps").textContent = (msg.eval_count / (msg.eval_duration / 1e9)).toFixed(1) + " tok/s";
+        }
+        $("s-tok").textContent = tokens;
+        html = extractHtml(text); $("code").textContent = html;
+        if (html && performance.now() - lastPaint > 700) { $("preview").srcdoc = html; lastPaint = performance.now(); }
+      }
+    }
+    $("preview").srcdoc = html;
+    status(html ? "Done." : "Model returned no HTML.", !html);
+  } catch (err) {
+    if (err.name === "AbortError") status("Stopped."); else status(err.message, true);
+  } finally {
+    clearInterval(timer);
+    $("s-time").textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s";
+    running = null; $("go").textContent = "Generate UI";
+  }
+};
+</script>
+</body>
+</html>

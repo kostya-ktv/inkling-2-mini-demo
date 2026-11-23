@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acme — Overview</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: #141b2e;
+    --surface-2: #1a2338;
+    --border: #2a3550;
+    --text: #e8ecf6;
+    --muted: #9aa6c0;
+    --accent: #4fd8c4;
+    --accent-dim: rgba(79, 216, 196, 0.14);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    height: fit-content;
+    position: sticky;
+    top: 24px;
+  }
+  .brand {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--text);
+  }
+  .brand span { color: var(--accent); }
+  .nav { display: flex; flex-direction: column; gap: 6px; }
+  .nav a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav a:hover { background: var(--surface-2); color: var(--text); }
+  .nav a.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(79, 216, 196, 0.35);
+  }
+  .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Main */
+  .main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+  .search-wrap { position: relative; }
+  .search-wrap svg {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    stroke: var(--muted);
+    pointer-events: none;
+  }
+  .search {
+    width: 260px;
+    max-width: 100%;
+    padding: 11px 16px 11px 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search::placeholder { color: var(--muted); }
+  .search:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 216, 196, 0.18);
+  }
+
+  /* Stat cards */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .stat:hover { border-color: #3a4a6e; transform: translateY(-2px); }
+  .stat .label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .stat .value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .stat .value.accent { color: var(--accent); }
+
+  /* Chart card */
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 22px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-card h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .chart-wrap { flex: 1; min-height: 260px; }
+  .chart-wrap svg { width: 100%; height: 100%; display: block; }
+
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+    .sidebar { position: static; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 14px; padding: 16px 18px; }
+    .brand { font-size: 1.3rem; text-align: left; }
+    .nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+    .nav a { padding: 8px 12px; font-size: 0.9rem; }
+    .stats { grid-template-columns: 1fr; }
+    .search { width: 100%; }
+    .search-wrap { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="brand">Ac<span>me</span></div>
+    <nav class="nav">
+      <a href="#" class="active" aria-current="page">Overview</a>
+      <a href="#">Orders</a>
+      <a href="#">Customers</a>
+      <a href="#">Settings</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1>Overview</h1>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+        </svg>
+        <label for="search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Search</label>
+        <input id="search" class="search" type="search" placeholder="Search..." aria-label="Search">
+      </div>
+    </div>
+
+    <section class="stats" aria-label="Key metrics">
+      <div class="stat">
+        <div class="label">Revenue</div>
+        <div class="value accent">¢12.4k</div>
+      </div>
+      <div class="stat">
+        <div class="label">Orders</div>
+        <div class="value">340</div>
+      </div>
+      <div class="stat">
+        <div class="label">Users</div>
+        <div class="value">1,208</div>
+      </div>
+    </section>
+
+    <section class="chart-card" aria-label="Sales this month">
+      <h2>Sales this month</h2>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 800 320" preserveAspectRatio="none" role="img" aria-label="Line chart showing sales rising with dips">
+          <defs>
+            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4fd8c4" stop-opacity="0.28"></stop>
+              <stop offset="100%" stop-color="#4fd8c4" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <!-- grid lines -->
+          <line x1="0" y1="80"  x2="800" y2="80"  stroke="#232e47" stroke-width="1"></line>
+          <line x1="0" y1="160" x2="800" y2="160" stroke="#232e47" stroke-width="1"></line>
+          <line x1="0" y1="240" x2="800" y2="240" stroke="#232e47" stroke-width="1"></line>
+          <!-- area fill -->
+          <polygon points="20,262 160,200 300,238 430,140 560,168 660,96 760,52 760,320 20,320" fill="url(#area)"></polygon>
+          <!-- line -->
+          <polyline points="20,262 160,200 300,238 430,140 560,168 660,96 760,52"
+                    fill="none" stroke="#4fd8c4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <!-- data points -->
+          <circle cx="20"  cy="262" r="5" fill="#0b1020" stroke="#4fd8c4" stroke-width="3"></circle>
+          <circle cx="160" cy="200" r="5" fill="#0b1020" stroke="#4fd8c4" stroke-width="3"></circle>
+          <circle cx="300" cy="238" r="5" fill="#0b1020" stroke="#4fd8c4" stroke-width="3"></circle>
+          <circle cx="430" cy="140" r="5" fill="#0b1020" stroke="#4fd8c4" stroke-width="3"></circle>
+          <circle cx="560" cy="168" r="5" fill="#0b1020" stroke="#4fd8c4" stroke-width="3"></circle>
+          <circle cx="660" cy="96"  r="5" fill="#0b1020" stroke="#4fd8c4" stroke-width="3"></circle>
+          <circle cx="760" cy="52"  r="5" fill="#0b1020" stroke="#4fd8c4" stroke-width="3"></circle>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>

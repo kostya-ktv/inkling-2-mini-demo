@@ -1,0 +1,12 @@
+{
+  "name": "inkling-sketch-to-ui",
+  "version": "0.1.0",
+  "description": "Draw a UI sketch, get working HTML. Runs fully local with Inkling 2 mini on Ollama.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "eval": "node eval/run.js"
+  }
+}

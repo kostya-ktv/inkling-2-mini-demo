@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple pricing</title>
+<style>
+  :root {
+    --ink: #2b2b2b;
+    --ink-soft: #4a4a4a;
+    --muted: #6b6b6b;
+    --line: #2b2b2b;
+    --card-bg: #ffffff;
+    --pro-bg: #ffffff;
+    --btn-gray: #e6e6e6;
+    --btn-gray-hover: #d8d8d8;
+    --page-bg: #fafafa;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { width: 100%; max-width: 1080px; }
+  h1 {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 36px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .card--featured {
+    border-width: 5px;
+    background: var(--pro-bg);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+    position: relative;
+  }
+  .card--featured:hover {
+    box-shadow: 0 22px 50px rgba(0,0,0,0.18);
+  }
+  .plan-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .price {
+    font-size: 2.9rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 30px;
+  }
+  .price sup {
+    font-size: 0.45em;
+    font-weight: 700;
+    vertical-align: super;
+    margin-right: 2px;
+  }
+  ul.features {
+    list-style: none;
+    text-align: left;
+    margin: 0 auto 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+  ul.features li {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  ul.features li::before {
+    content: "-";
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+  }
+  .btn:hover {
+    background: #f2f2f2;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible {
+    outline: 3px solid #4d7cff;
+    outline-offset: 3px;
+  }
+  .btn--filled {
+    background: var(--btn-gray);
+  }
+  .btn--filled:hover {
+    background: var(--btn-gray-hover);
+  }
+  @media (max-width: 860px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .card--featured { order: -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Simple pricing</h1>
+  <div class="pricing-grid">
+
+    <section class="card" aria-labelledby="plan-free">
+      <h2 class="plan-name" id="plan-free">Free</h2>
+      <p class="price"><sup>$</sup>0</p>
+      <ul class="features">
+        <li>1 project</li>
+        <li>Community help</li>
+      </ul>
+      <button class="btn" type="button">Start</button>
+    </section>
+
+    <section class="card card--featured" aria-labelledby="plan-pro" aria-label="Pro plan, featured">
+      <h2 class="plan-name" id="plan-pro">Pro</h2>
+      <p class="price"><sup>$</sup>19</p>
+      <ul class="features">
+        <li>Unlimited projects</li>
+        <li>Priority support</li>
+        <li>Analytics</li>
+      </ul>
+      <button class="btn btn--filled" type="button">Go Pro</button>
+    </section>
+
+    <section class="card" aria-labelledby="plan-team">
+      <h2 class="plan-name" id="plan-team">Team</h2>
+      <p class="price"><sup>$</sup>49</p>
+      <ul class="features">
+        <li>10 seats</li>
+        <li>SSO</li>
+      </ul>
+      <button class="btn" type="button">Contact</button>
+    </section>
+
+  </div>
+</main>
+</body>
+</html>
